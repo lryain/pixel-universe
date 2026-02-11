@@ -16,11 +16,10 @@ class PixelUniverse {
         this.isPaused = false;
         this.lastFrameTime = 0;
         this.fps = 0;
-        this.zoom = 1;
         
         this.colors = {
             stars: ['#ffffff', '#ffe9c4', '#d4f1f4', '#ffd4d4', '#e8d4ff'],
-            nebula: ['#ff6b9d40', '#c44569', '#4834df', '#30336b'],
+            nebula: ['#ff6b9d', '#c44569', '#4834df', '#30336b'],
             background: '#0a0a1a'
         };
         
@@ -31,7 +30,6 @@ class PixelUniverse {
     
     setupEventListeners() {
         this.canvas.addEventListener('click', (e) => this.handleClick(e));
-        this.canvas.addEventListener('wheel', (e) => this.handleZoom(e));
         
         document.getElementById('resetBtn').addEventListener('click', () => this.reset());
         document.getElementById('pauseBtn').addEventListener('click', () => this.togglePause());
@@ -44,12 +42,6 @@ class PixelUniverse {
         
         this.addStar(x, y, Math.random() * 3 + 1);
         this.createExplosion(x, y);
-    }
-    
-    handleZoom(e) {
-        e.preventDefault();
-        const delta = e.deltaY > 0 ? 0.9 : 1.1;
-        this.zoom = Math.max(0.5, Math.min(2, this.zoom * delta));
     }
     
     generateInitialUniverse() {
@@ -149,7 +141,7 @@ class PixelUniverse {
         // Draw nebula particles
         this.particles.forEach(particle => {
             const alpha = particle.alpha * particle.life;
-            this.ctx.fillStyle = particle.color.slice(0, -2) + Math.floor(alpha * 255).toString(16).padStart(2, '0');
+            this.ctx.fillStyle = particle.color + Math.floor(alpha * 255).toString(16).padStart(2, '0');
             this.drawPixel(particle.x, particle.y, 2);
         });
         
